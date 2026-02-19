@@ -1,0 +1,160 @@
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0f1117;
+color:white;
+}
+
+/* NAV */
+.nav{
+position:sticky;
+top:0;
+display:flex;
+justify-content:space-between;
+padding:12px 20px;
+background:#111827;
+z-index:10;
+}
+.logo{color:#00f7ff;font-weight:bold}
+
+/* NAV BUTTONS */
+.nav-btn{
+background:transparent;
+border:none;
+color:#00f7ff;
+margin:0 6px;
+cursor:pointer;
+position:relative;
+}
+.nav-btn::after{
+content:"";
+position:absolute;
+bottom:-3px;
+left:0;
+width:0;
+height:2px;
+background:#00f7ff;
+transition:.3s;
+}
+.nav-btn:hover::after{width:100%}
+
+.cart{color:#00f7ff;font-weight:bold}
+
+/* SECTIONS */
+.section{padding:60px 30px}
+.alt{background:#020617}
+.hero{text-align:center}
+.center{text-align:center}
+
+/* SEARCH */
+.search-box input{
+padding:10px;
+border-radius:20px;
+border:none;
+margin-top:15px;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+margin-top:20px;
+}
+
+/* CARD */
+.card{
+background:#1f2937;
+border-radius:12px;
+text-align:center;
+padding-bottom:10px;
+cursor:pointer;
+transition:.3s;
+}
+.card:hover{transform:translateY(-5px)}
+.card img{
+width:100%;
+height:170px;
+object-fit:cover;
+}
+
+/* RIPPLE BUTTON */
+.card button{
+background:#00f7ff;
+border:none;
+padding:6px 10px;
+cursor:pointer;
+border-radius:6px;
+position:relative;
+overflow:hidden;
+}
+.card button::after{
+content:"";
+position:absolute;
+width:0;
+height:0;
+background:rgba(255,255,255,.4);
+border-radius:50%;
+top:50%;left:50%;
+transform:translate(-50%,-50%);
+transition:.4s;
+}
+.card button:active::after{
+width:120px;height:120px;
+}
+
+/* CHECKOUT */
+.checkout{
+background:linear-gradient(45deg,#00f7ff,#00c3ff);
+color:black;
+}
+
+/* MODAL */
+.modal{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,.7);
+display:none;
+justify-content:center;
+align-items:center;
+}
+.modal-box{
+background:#111827;
+padding:20px;
+border-radius:10px;
+text-align:center;
+}
+
+/* ZOOM NAV EFFECT */
+.focus-zoom{
+animation:zoomIn .6s ease;
+}
+@keyframes zoomIn{
+from{transform:scale(.95);opacity:.6}
+to{transform:scale(1);opacity:1}
+}
+
+/* REVEAL ANIMATION */
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:.6s;
+}
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+.footer{
+background:#020617;
+text-align:center;
+padding:18px;
+font-size:14px;
+color:#aaa;
+border-top:1px solid rgba(255,255,255,0.05);
+}
+
+.footer b{
+color:#00f7ff;
+}
+

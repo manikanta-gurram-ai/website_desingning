@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SmartStore Ultra</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="nav">
+<div class="logo">🛒 SmartStore</div>
+
+<div class="nav-links">
+<button class="nav-btn" onclick="go('home')">Home</button>
+<button class="nav-btn" onclick="go('clothes')">Clothes</button>
+<button class="nav-btn" onclick="go('gadgets')">Gadgets</button>
+<button class="nav-btn" onclick="go('food')">Food</button>
+<button class="nav-btn" onclick="go('checkout')">Checkout</button>
+</div>
+
+<div class="cart">₹<span id="total">0</span></div>
+</div>
+
+<!-- HOME -->
+<section id="home" class="section hero center">
+<h1>Welcome to SmartStore</h1>
+<p class="home-info">
+Our store features a collection of everyday products across three main categories. <br><br>
+
+• Fashion items that focus on comfort and style <br>
+• Electronic gadgets for modern digital needs <br>
+• Delicious food items for quick enjoyment <br><br>
+
+This helps users explore different products in one place just like a real online store.
+</p>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProducts()">
+</div>
+
+</section>
+
+<!-- CLOTHES -->
+<section id="clothes" class="section">
+<h2>👕 Clothes</h2>
+<div class="grid">
+
+<div class="card product-item reveal" onclick="showDetails('Oversized T-Shirt','Trendy cotton oversized tee.')">
+<img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b">
+<h4>Oversized T-Shirt</h4><p>₹599</p>
+<button onclick="add(599);event.stopPropagation()">Add</button>
+</div>
+
+<div class="card product-item reveal" onclick="showDetails('Denim Jacket','Street-style premium denim.')">
+<img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f">
+<h4>Denim Jacket</h4><p>₹1899</p>
+<button onclick="add(1899);event.stopPropagation()">Add</button>
+</div>
+
+<div class="card product-item reveal" onclick="showDetails('Casual Hoodie','Warm fleece hoodie.')">
+<img src="https://images.unsplash.com/photo-1544441893-675973e31985">
+<h4>Casual Hoodie</h4><p>₹999</p>
+<button onclick="add(999);event.stopPropagation()">Add</button>
+</div>
+
+<div class="card product-item reveal" onclick="showDetails('Formal Blazer','Slim-fit formal blazer.')">
+<img src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7">
+<h4>Formal Blazer</h4><p>₹2499</p>
+<button onclick="add(2499);event.stopPropagation()">Add</button>
+</div>
+
+</div>
+</section>
+
+<!-- GADGETS -->
+<section id="gadgets" class="section alt">
+<h2>📱 Gadgets</h2>
+<div class="grid">
+
+<div class="card product-item reveal" onclick="showDetails('iPhone Pro','Flagship smartphone.')">
+<img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5">
+<h4>iPhone Pro</h4><p>₹79999</p>
+<button onclick="add(79999);event.stopPropagation()">Add</button>
+</div>
+
+<div class="card product-item reveal" onclick="showDetails('Gaming Laptop','Ultra performance laptop.')">
+<img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302">
+<h4>Gaming Laptop</h4><p>₹99999</p>
+<button onclick="add(99999);event.stopPropagation()">Add</button>
+</div>
+
+<div class="card product-item reveal" onclick="showDetails('Wireless Earbuds','Noise cancelling earbuds.')">
+<img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad">
+<h4>Wireless Earbuds</h4><p>₹4999</p>
+<button onclick="add(4999);event.stopPropagation()">Add</button>
+</div>
+
+<div class="card product-item reveal" onclick="showDetails('Smart Watch','Fitness smart watch.')">
+<img src="https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b">
+<h4>Smart Watch</h4><p>₹6999</p>
+<button onclick="add(6999);event.stopPropagation()">Add</button>
+</div>
+
+</div>
+</section>
+
+<!-- FOOD -->
+<section id="food" class="section">
+<h2>🍔 Food</h2>
+<div class="grid">
+
+<div class="card product-item reveal" onclick="showDetails('Cheese Burger','Juicy grilled burger.')">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+<h4>Cheese Burger</h4><p>₹149</p>
+<button onclick="add(149);event.stopPropagation()">Add</button>
+</div>
+
+<div class="card product-item reveal" onclick="showDetails('French Fries','Crispy fries.')">
+<img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5">
+<h4>French Fries</h4><p>₹129</p>
+<button onclick="add(129);event.stopPropagation()">Add</button>
+</div>
+
+<div class="card product-item reveal" onclick="showDetails('Cold Coffee','Chilled coffee.')">
+<img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+<h4>Cold Coffee</h4><p>₹99</p>
+<button onclick="add(99);event.stopPropagation()">Add</button>
+</div>
+
+<div class="card product-item reveal" onclick="showDetails('Chocolate Donut','Soft chocolate donut.')">
+<img src="https://images.unsplash.com/photo-1551024506-0bccd828d307">
+<h4>Chocolate Donut</h4><p>₹89</p>
+<button onclick="add(89);event.stopPropagation()">Add</button>
+</div>
+
+</div>
+</section>
+
+<!-- CHECKOUT -->
+<section id="checkout" class="section center checkout">
+<h2>🧾 Final Billing</h2>
+<h1>₹<span id="finalTotal">0</span></h1>
+</section>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+<div class="modal-box">
+<h3 id="modalTitle"></h3>
+<p id="modalDesc"></p>
+<button onclick="closeModal()">Close</button>
+</div>
+</div>
+
+<script>
+let total=0;
+
+function add(price){
+total+=price;
+document.getElementById("total").innerText=total;
+document.getElementById("finalTotal").innerText=total;
+}
+
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function searchProducts(){
+let input=document.getElementById("searchInput").value.toLowerCase();
+document.querySelectorAll(".product-item").forEach(item=>{
+item.style.display=item.innerText.toLowerCase().includes(input)?"block":"none";
+});
+}
+
+function showDetails(t,d){
+modalTitle.innerText=t;
+modalDesc.innerText=d;
+modal.style.display="flex";
+}
+function closeModal(){modal.style.display="none";}
+
+// reveal animation
+window.addEventListener("scroll",()=>{
+document.querySelectorAll(".reveal").forEach(el=>{
+if(el.getBoundingClientRect().top<window.innerHeight-50){
+el.classList.add("active");
+}
+});
+});
+</script>
+<!-- FOOTER -->
+<footer class="footer">
+<p>2026 SmartStore • Created by <b>Manikanta</b> & <b>Shivashankar</b></p>
+</footer>
+
+
+</body>
+</html>
